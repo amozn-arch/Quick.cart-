@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amozn Arch Online Store</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f8f9fa; text-align: center; }
+        header { background: #232f3e; color: white; padding: 15px; font-size: 24px; font-weight: bold; border-radius: 10px; margin-bottom: 20px; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 280px; }
+        .product-card img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px; }
+        .product-card h3 { margin: 10px 0; font-size: 18px; color: #333; }
+        .price { color: #b12704; font-size: 22px; font-weight: bold; margin: 5px 0; }
+        
+        /* Payment Icons Styling */
+        .payment-methods { margin: 15px 0; padding: 10px; border-top: 1px dashed #ccc; }
+        .payment-methods p { font-size: 12px; color: #666; margin-bottom: 8px; }
+        .pay-icons { display: flex; justify-content: center; gap: 10px; align-items: center; }
+        .pay-icons img { width: 40px; height: auto; filter: grayscale(20%); }
+
+        .buy-btn { background: #ffd814; border: none; padding: 12px; border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px; transition: 0.3s; }
+        .buy-btn:hover { background: #f7ca00; }
+
+        /* Form Styling */
+        #checkout-form { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 1000; width: 90%; max-width: 350px; }
+        #checkout-form input, #checkout-form select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .submit-btn { background: #2ecc71; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; }
+    </style>
+</head>
+<body>
+
+<header>Amozn Arch Store</header>
+
+<div class="container">
+    <div class="product-card">
+        <img src="57176.jpg" alt="Duck Oil Dispenser">
+        <h3>Duck Oil Dispenser</h3>
+        <p class="price">₹249</p>
+        <button class="buy-btn" onclick="openForm('Duck Oil Dispenser', 249)">Buy Now</button>
+    </div>
+
+    <div class="product-card">
+        <img src="sunscreen1.jpg" alt="Sunscreen">
+        <img src="sunscreen2.jpg" alt="Sunscreen">
+        <img src="sunscreen3.jpg" alt="Sunscreen">
+        <img src="sunscreen4.jpg" alt="Sunscreen">
+        <h3>Sunscreen SPF 50</h3>
+        <p class="price">₹127</p>
+        
+        <div class="payment-methods">
+            <p>Accepted Payments:</p>
+            <div class="pay-icons">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Google_Pay_Logo.svg/1200px-Google_Pay_Logo.svg.png" alt="GPay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/PhonePe_Logo.svg/1200px-PhonePe_Logo.svg.png" alt="PhonePe">
+                <span style="font-size: 10px; font-weight: bold; color: #444;">COD ✅</span>
+            </div>
+        </div>
+
+        <button class="buy-btn" onclick="openForm('Sunscreen SPF 50', 127)">Buy Now</button>
+    </div>
+</div>
+
+<div id="overlay" onclick="closeForm()"></div>
+<div id="checkout-form">
+    <h3 id="form-title">Order Details</h3>
+    <input type="text" id="custName" placeholder="Your Name" required>
+    <input type="text" id="custAddress" placeholder="Full Address with Landmark" required>
+    <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
+    
+    <label style="font-size: 12px; text-align: left; display: block; margin-top: 10px;">Payment Method:</label>
+    <select id="payMethod">
+        <option value="GPay / PhonePe">GPay / PhonePe</option>
+        <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+    </select>
+
+    <button class="submit-btn" onclick="sendToWhatsApp()">Order on WhatsApp</button>
+</div>
+
+<script>
+    let selectedProduct = "";
+    let selectedPrice = "";
+
+    function openForm(name, price) {
+        selectedProduct = name;
+        selectedPrice = price;
+        document.getElementById('form-title').innerText = "Order: " + name;
+        document.getElementById('checkout-form').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeForm() {
+        document.getElementById('checkout-form').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function sendToWhatsApp() {
+        const name = document.getElementById('custName').value;
+        const address = document.getElementById('custAddress').value;
+        const phone = document.getElementById('custPhone').value;
+        const method = document.getElementById('payMethod').value;
+
+        if(!name || !address || !phone) { alert("Please fill all details!"); return; }
+
+        const whatsappNumber = "919061014167"; 
+        const message = `*NEW ORDER - AMOZN ARCH*%0A---------------------------%0A*Product:* ${selectedProduct}%0A*Price:* ₹${selectedPrice}%0A*Payment:* ${method}%0A---------------------------%0A*Customer:*%0A- Name: ${name}%0A- Address: ${address}%0A- Phone: ${phone}`;
+        
+        window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
